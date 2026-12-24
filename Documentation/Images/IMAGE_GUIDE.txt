@@ -1,0 +1,7 @@
+RTOS Event Monitor documentation images
+
+hardware_setup.jpg: STM32 Nucleo board setup
+hardware_led_warning.jpg / hardware_led_fault.jpg / hardware_led_running.jpg: board LED indications
+state_*.jpg: UART system-state output
+event_latency_baseline.jpg / event_latency_stress.jpg: event latency measurements
+freertos_runtime_normal.jpg / freertos_runtime_stress.jpg: FreeRTOS task runtime statistics
