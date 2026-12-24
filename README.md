@@ -115,6 +115,7 @@ RTOS_Event_Monitor/
 3. Build the project.
 4. Connect the NUCLEO-F401RE through ST-LINK and flash the firmware.
 5. Open a serial terminal at 115200 baud to view system states and performance measurements.
+   
 To run the CPU stress test, uncomment the CPUStressTask creation line in `Core/Src/freertos.c`, then rebuild and flash.
 
 ## Future Work
