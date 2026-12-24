@@ -1,5 +1,5 @@
 # RTOS Event Monitor
-
+Personal project, developed in September 2026 and uploaded to GitHub in December 2026.
 A FreeRTOS-based event monitoring system developed on the STM32 NUCLEO-F401RE, with a focus on interrupt handling, task scheduling and performance measurement.
 
 ## Overview
