@@ -87,7 +87,8 @@ These values are observed results from the development board and are not worst-c
 - ARM Cortex-M4
 - STM32CubeIDE and STM32CubeMX
 - FreeRTOS
-- STM32 HAL and custom register-level drivers
+- STM32 HAL, used by the running application
+- Register-level GPIO and UART drivers, written for learning and not yet integrated or tested in the application
 - ST-LINK debugger
 - UART serial terminal
 
