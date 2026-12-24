@@ -124,4 +124,5 @@ To run the CPU stress test, uncomment the CPUStressTask creation line in `Core/S
 - Extend latency testing across different task priorities and workloads.
 - Test queue overflow and event handling under higher event rates.
 - Improve runtime performance reporting.
+- Integrate the register-level drivers and compare them with the HAL versions.
 
