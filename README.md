@@ -26,27 +26,29 @@ The application is built around the following components:
 
 ## System Architecture
 
-
-## System Architecture
-
 ```mermaid
+
 flowchart TD
-    A[User Button] --> B[GPIO Interrupt]
-    B --> C[Event Queue]
-    C --> D[Event Task]
-    E[Monitor Task] --> C
+    A["User presses button"] --> B["GPIO interrupt detects press"]
+    B --> C["Event is timestamped and added to queue"]
 
-    D --> F[Application Logic]
-    F --> G[System State]
+    D["Monitor Task<br/>Generates warning and fault events"] --> C
 
-    G --> H[Control Task]
-    H --> I[Status LED]
+    C --> E["Event Task<br/>Reads events from queue"]
+    E --> F["Application Logic<br/>Processes event and updates state"]
 
-    G --> J[Communication Task]
-    J --> K[UART Output]
+    F --> G["System State<br/>IDLE / RUNNING / WARNING / FAULT"]
 
-    L[DWT Cycle Counter] --> F
-    L --> J
+    G --> H["Control Task<br/>Updates LED"]
+    H --> I["LED indicates current state"]
+
+    G --> J["Communication Task"]
+    F --> J
+    J --> K["UART<br/>State and latency statistics"]
+
+    L["DWT Cycle Counter<br/>Measures execution cycles"] -.-> F
+    L -.-> J
+
 ```
 
 ## RTOS Tasks
