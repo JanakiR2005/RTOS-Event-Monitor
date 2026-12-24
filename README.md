@@ -23,6 +23,54 @@ The application is built around the following components:
 - **DWT cycle counter:** Measure the time between interrupt event timestamping and task-level processing.
 - **Runtime statistics:** Monitor individual task CPU runtime and evaluate system behaviour under CPU stress.
 
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    subgraph Hardware
+        BTN["User Button (PC13)"]
+        LED["Status LED (PA5)"]
+        UART["UART (USART2)"]
+    end
+
+    subgraph RTOS["FreeRTOS Tasks"]
+        ISR["GPIO EXTI Interrupt"]
+        EQ["Event Queue"]
+        ET["Event Task"]
+        MT["Monitor Task"]
+        CT["Control Task"]
+        COM["Communication Task"]
+    end
+
+    subgraph Application["Application Layer"]
+        APP["Event Handler"]
+        STATE["System State"]
+        MUTEX["System Mutex"]
+        STATS["Latency Statistics"]
+    end
+
+    DWT["DWT Cycle Counter"]
+
+    BTN --> ISR
+    ISR --> EQ
+    ISR -. "Capture timestamp" .-> DWT
+    EQ --> ET
+    ET --> APP
+    MT -->|"Warning / Fault events"| EQ
+    APP --> STATE
+    APP --> STATS
+    APP <--> MUTEX
+    CT -->|"Read state"| STATE
+    CT --> LED
+    COM -->|"Read state and statistics"| STATE
+    COM -->|"Read latency data"| STATS
+    COM --> UART
+    DWT -. "Cycle measurements" .-> APP
+    DWT -. "Runtime statistics" .-> COM
+```
+
+
 ## RTOS Tasks
 
 | Task | Priority | Function |
