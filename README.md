@@ -81,6 +81,15 @@ Latency is measured from the timestamp captured in the GPIO interrupt callback t
 
 These values are observed results from the development board and are not worst-case timing guarantees.
 
+## Notes and Limitations
+
+- The button interrupt uses a rising edge. The B1 button reads low when pressed, so events are generated on release.
+- Warning and fault events are scripted for demonstration and occur once each, about 10 s and 20 s after reset.
+- The LED is off in both IDLE and FAULT, so these states must be told apart through UART.
+- Runtime percentages are only valid for about the first 51 s after reset, because the 32-bit cycle counter wraps at 84 MHz.
+- The `state_*.jpg` screenshots are from an earlier firmware version, so their output format differs from the current code.
+- The latency results come from a small number of button presses (28 normal, 20 under stress).
+
 ## Hardware and Tools
 
 - STM32 NUCLEO-F401RE
