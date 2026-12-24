@@ -26,50 +26,28 @@ The application is built around the following components:
 
 ## System Architecture
 
+
+## System Architecture
+
 ```mermaid
 flowchart TD
-    subgraph Hardware
-        BTN["User Button (PC13)"]
-        LED["Status LED (PA5)"]
-        UART["UART (USART2)"]
-    end
+    A[User Button] --> B[GPIO Interrupt]
+    B --> C[Event Queue]
+    C --> D[Event Task]
+    E[Monitor Task] --> C
 
-    subgraph RTOS["FreeRTOS Tasks"]
-        ISR["GPIO EXTI Interrupt"]
-        EQ["Event Queue"]
-        ET["Event Task"]
-        MT["Monitor Task"]
-        CT["Control Task"]
-        COM["Communication Task"]
-    end
+    D --> F[Application Logic]
+    F --> G[System State]
 
-    subgraph Application["Application Layer"]
-        APP["Event Handler"]
-        STATE["System State"]
-        MUTEX["System Mutex"]
-        STATS["Latency Statistics"]
-    end
+    G --> H[Control Task]
+    H --> I[Status LED]
 
-    DWT["DWT Cycle Counter"]
+    G --> J[Communication Task]
+    J --> K[UART Output]
 
-    BTN --> ISR
-    ISR --> EQ
-    ISR -. "Capture timestamp" .-> DWT
-    EQ --> ET
-    ET --> APP
-    MT -->|"Warning / Fault events"| EQ
-    APP --> STATE
-    APP --> STATS
-    APP <--> MUTEX
-    CT -->|"Read state"| STATE
-    CT --> LED
-    COM -->|"Read state and statistics"| STATE
-    COM -->|"Read latency data"| STATS
-    COM --> UART
-    DWT -. "Cycle measurements" .-> APP
-    DWT -. "Runtime statistics" .-> COM
+    L[DWT Cycle Counter] --> F
+    L --> J
 ```
-
 
 ## RTOS Tasks
 
